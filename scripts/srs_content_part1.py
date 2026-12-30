@@ -4,9 +4,9 @@ from __future__ import annotations
 
 DOC_META = {
     "project_name": "HỆ THỐNG CỔNG THANH TOÁN THƯƠNG MẠI ĐIỆN TỬ CHẤP NHẬN STABLECOIN VÀ TỰ ĐỘNG GOM QUỸ (SPG)",
-    "doc_code": "SRS-SPG-2026-V1.4",
-    "version": "1.4 (English UI/UX, Rich Catalog & Extended Ops Controls)",
-    "date": "05/12/2026",
+    "doc_code": "SRS-SPG-2026-V1.5",
+    "version": "1.5 (Watcher Fast-Forward, Anti-Double-Pay UX & Unified Swiss Fintech UI)",
+    "date": "31/12/2026",
     "status": "Đã triển khai & Nghiệm thu thực tế trên Ethereum Sepolia (Live E2E Verified)",
     "standard": "UniHome 2022 & VeriChain SRS v2.7 Standard (10-Section Specification)",
     "scope_summary": "Cổng thanh toán đa cửa hàng (Shop A — TechGear VN, Shop B — FashionHub Global) chấp nhận Stablecoin ERC-20 tUSDP (Test USD Payment, 6 decimals, contract 0x36236d0Fd0466386BfeCD7E6093aed16985F9c4f) trên Ethereum Sepolia, ví HD BIP44, 40 xác nhận, tự động cấp phí Gas động (estimateGas +25%) & gom quỹ (Threshold Sweep & RBF Speed-Up), đối soát, hoàn tiền hai nguồn, Webhook Sandbox, Secret Rotation, Idempotency-Key và Audit Trail.",
@@ -19,6 +19,7 @@ REVISION_HISTORY = [
     ["1.2", "03/12/2026", "Nhóm Kỹ thuật & Kiểm thử Blockchain SPG", "Triển khai hợp đồng ERC-20 tUSDP (Test USD Payment, 6 decimals) lên Ethereum Sepolia (0x36236d0Fd0466386BfeCD7E6093aed16985F9c4f), mint sẵn 10,000 tUSDP cho Khách hàng Shop A và 2,000 tUSDP cho mỗi Ví hoàn tiền Shop A/B; bổ sung ước lượng gas động (estimateGas +25%, sàn phí >= 1.5 gwei) xử lý yêu cầu ~204,600 gas cho địa chỉ mới trên Sepolia, tăng BullMQ lockDuration 180s + jobId chống lặp, sửa luồng ngắt kết nối/chọn lại tài khoản MetaMask (EIP-2255), và ghi nhận bằng chứng kiểm thử E2E thực tế trên Sepolia (TC-15..TC-17)."],
     ["1.3", "04/12/2026", "Nhóm Kỹ thuật & Vận hành SPG", "Tích hợp Embedded Checkout (UI-01 & UI-02) trực tiếp vào Shop A/B; đồng bộ dẫn xuất HD BIP44 (0 / 10-11 / 100+); gia cố bảo mật & đồng thời (scrypt salted hash, rawBody HMAC, tenant Idempotency-Key, pg_advisory_xact_lock, cô lập MASTER_MNEMONIC trong signer); Watcher 2.5s (10-block) + SSE 2s; bổ sung 18/18 test và bộ script 1-click."],
     ["1.4", "05/12/2026", "Nhóm Kỹ thuật & Thiết kế UI/UX SPG", "Gỡ bỏ trang /checkout/[invoiceCode] trùng lặp trên gateway-web; gỡ thanh cảnh báo Testnet và nhãn chú thích nội bộ khỏi giao diện; chuẩn hóa 100% UI sang tiếng Anh; thêm Left Sidebar cố định & mở rộng 10 sản phẩm/shop; nâng cấp Fintech background trên gateway-web và rút gọn Total ETH Network Fees còn 5 chữ số thập phân; bổ sung nút thao tác mới và API-21..API-23."],
+    ["1.5", "31/12/2026", "Nhóm Kỹ thuật & Thiết kế UI/UX SPG", "Bổ sung Smart Checkpoint Fast-Forward (lag > 500 blocks) & chỉ expire hóa đơn khi watcher bắt kịp head; bổ sung API-24 (POST /api/v1/admin/watcher/resync) và nút Fast-Sync trên Admin Console; khắc phục hoàn tiền thừa cho nhiều giao dịch xác nhận nối tiếp sau PAID; bổ sung khóa chống thanh toán đúp (pendingTxHash), nhãn Remaining to Send & nút hủy đơn theo ngữ cảnh trên Embedded Checkout; đồng bộ hóa giao diện Minimalism & Swiss Fintech (IBM Plex Sans, #0B1120 + #0F766E, 7 KPI cân đối 4+3) trên toàn bộ gateway-web."],
 ]
 
 # Section 0.2: Full Terms & Abbreviations

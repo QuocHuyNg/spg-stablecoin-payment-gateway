@@ -9,7 +9,7 @@ SPG is a multi-tenant ERC-20 (`tUSDP`, 6 decimals, Sepolia `0x36236d0Fd0466386Bf
 | Service / App | Path | Port | Role |
 | --- | --- | --- | --- |
 | `api` | `apps/backend` | `4000` | NestJS REST + SSE API (`src/main.ts`) |
-| `watcher` | `apps/backend` | — | Sepolia ERC-20 transfer polling (`2.5s` cycle, `10-block` batches) & 40-confirmation tracking (`src/watcher.main.ts`) |
+| `watcher` | `apps/backend` | — | Sepolia ERC-20 transfer polling (`2.5s` cycle, `10-block` batches), Smart Checkpoint Fast-Forward (`lag > 500 blocks`), safe catch-up expiry & 40-confirmation tracking (`src/watcher.main.ts`) |
 | `tx-worker` | `apps/backend` | — | BullMQ worker for ETH gas top-up, sweeping (`SweepTask`), refunds (`RefundRequest`), and RBF speed-up (`src/tx-worker.main.ts`) |
 | `webhook-worker` | `apps/backend` | — | BullMQ worker for HMAC-signed merchant webhooks (`5-step` retry) |
 | `signer` | `apps/signer` | `4100` (internal) | Isolated HD wallet signer (`MASTER_MNEMONIC` must stay isolated here only) |
@@ -43,7 +43,8 @@ npm.cmd --prefix "d:\SPG\apps\shop-web" run build
 ## 4. UI/UX & Seeded Data Conventions
 
 - **Language & Cleanliness:** Keep all customer/merchant/admin UI text in **English**. Do **not** re-add the top `TestnetNotice` warning banner or internal spec annotations (`UI-00..07`, `SRS`, `Idea *`, `API-*`, `UC-*`, `BR-*`) to visible UI labels.
-- **Checkout Architecture:** All customer payment and refund wallet flows live in `apps/shop-web/src/components/embedded-checkout.tsx` on the Shop origin (`:3001`, `:3002`). Do not recreate a duplicate `/checkout/[invoiceCode]` route on `gateway-web`.
+- **Unified Fintech Visual System (`gateway-web`):** Maintain the unified Minimalism & Swiss Fintech design system across `/`, `/merchant`, and `/admin` (`IBM Plex Sans` + `JetBrains Mono`, Obsidian Slate `#0B1120`, Deep Teal `#0F766E`, clean `#F8FAFC` canvas, balanced 4+3 Merchant KPI rows without rainbow top borders).
+- **Checkout Architecture:** All customer payment and refund wallet flows live in `apps/shop-web/src/components/embedded-checkout.tsx` on the Shop origin (`:3001`, `:3002`), including `pendingTxHash` double-pay protection, `Remaining to Send`, and context-aware cancellation buttons. Do not recreate a duplicate `/checkout/[invoiceCode]` route on `gateway-web`.
 - **Seeded Demo Accounts (`prisma/seed.mjs`):** Keep `defaultCustomer` in `apps/shop-web/src/lib/store-catalog.ts` aligned with `prisma/seed.mjs`:
   - Shop A Customer: `khachhang.a@techgear.vn` / `Customer@123`
   - Shop B Customer: `khachhang.b@fashionhub.vn` / `Customer@123`

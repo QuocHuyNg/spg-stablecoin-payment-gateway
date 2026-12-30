@@ -9,12 +9,12 @@ Cổng thanh toán thương mại điện tử đa cửa hàng (**Shop A — Tec
 ## Kiến trúc Monorepo & 10 Dịch vụ Docker Compose
 | Dịch vụ | Port | Vai trò |
 | :--- | :--- | :--- |
-| `gateway-web` | `3000` | Next.js + Tailwind CSS: Checkout dự phòng (`UI-01`, `UI-02`), Merchant Operations (`UI-04..06`), Admin Console (`UI-07`) |
-| `shop-a` | `3001` | Next.js Storefront **TechGear VN** (`UI-00`, `UI-03` + **Embedded Checkout `UI-01`/`UI-02` ngay trên Shop** không chuyển origin, lưu đơn bền vững, tính giá server-side, tự động giữ kết nối ví MetaMask) |
-| `shop-b` | `3002` | Next.js Storefront **FashionHub Global** (`UI-00`, `UI-03` + **Embedded Checkout `UI-01`/`UI-02` ngay trên Shop**, 8 sản phẩm thời trang, đăng nhập khách hàng, kết nối ví MetaMask) |
-| `api` | `4000` | NestJS API (`API-01..API-20` + `rejectRefund` + `admin/tasks/:type/:id/retry`), RBAC cô lập theo shop, `rawBody` HMAC, SSE `2s`, `Idempotency-Key` cô lập theo tenant, `pg_advisory_xact_lock`, `scrypt` salted hash |
+| `gateway-web` | `3000` | Next.js 15 + Tailwind CSS (Swiss Fintech UI — IBM Plex Sans, Obsidian Slate `#0B1120` & Deep Teal `#0F766E`): Operations Control Plane (`/`), Merchant Operations (`7` balanced KPIs, `/merchant`), Admin Console (`/admin` with Watcher Fast-Sync) |
+| `shop-a` | `3001` | Next.js Storefront **TechGear Global** (`UI-00`, `UI-03` + **Embedded Checkout `UI-01`/`UI-02` ngay trên Shop** với khóa chống thanh toán đúp `pendingTxHash`, `Remaining to Send`, hủy đơn theo ngữ cảnh, tính giá server-side, giữ kết nối ví MetaMask) |
+| `shop-b` | `3002` | Next.js Storefront **StyleHub Atelier** (`UI-00`, `UI-03` + **Embedded Checkout `UI-01`/`UI-02` ngay trên Shop**, 10 sản phẩm thời trang, đăng nhập khách hàng, kết nối ví MetaMask) |
+| `api` | `4000` | NestJS API (`API-01..API-24` gồm `rejectRefund`, `admin/tasks/:type/:id/retry`, `admin/watcher/resync`), RBAC cô lập theo shop, `rawBody` HMAC, SSE `2s`, `Idempotency-Key` cô lập theo tenant, `pg_advisory_xact_lock`, `scrypt` salted hash, tự động phủ hoàn tiền thừa sau `PAID` |
 | `signer` | `4100` | Isolated Signing Service nội bộ (cô lập `MASTER_MNEMONIC` duy nhất tại đây, HD BIP44, Nonce Mutex, Dynamic `estimateGas +25%`, sàn phí `>= 1.5 gwei`, RBF Speed-Up `+20%`) |
-| `watcher` | — | Blockchain Watcher (quét `2.5s`/lần theo lô `10 block` chuẩn Alchemy Free Tier, chống chồng chéo, deep Reorg detection, 40 xác nhận) |
+| `watcher` | — | Blockchain Watcher (quét `2.5s`/lần theo lô `10 block` chuẩn Alchemy Free Tier, **Smart Checkpoint Fast-Forward** khi `lag > 500 blocks`, chỉ expire hóa đơn khi đã bắt kịp `head`, deep Reorg detection, 40 xác nhận) |
 | `tx-worker` | — | Transaction Worker (Gas Top-up & Sweep/Refund kiểm tra `status=1` + `2` xác nhận, Threshold Sweep, Hoàn tiền 2 nguồn chờ đủ 40 xác nhận, BullMQ `removeOnComplete/Fail` retry 60s, RBF `> 180s` cho cả Sweep & Refund) |
 | `webhook-worker` | — | Webhook Worker (HMAC-SHA256, retry 5 bậc `10s, 30s, 1m, 5m, 15m`, hỗ trợ `invoice.paid`, `order.cancelled`, `order.fulfillment_updated`, `refund.completed`) |
 | `postgres` / `redis` | `5432` / `6379` | PostgreSQL 16 (12 bảng Prisma + Outbox) & Redis 7 (BullMQ) |
@@ -39,12 +39,19 @@ Cổng thanh toán thương mại điện tử đa cửa hàng (**Shop A — Tec
 - **TC-16 (Kết nối / Ngắt kết nối & Chuyển tài khoản MetaMask trên Shop A)**: **PASSED** — Thu hồi quyền `wallet_revokePermissions`, mở bộ chọn tài khoản `wallet_requestPermissions` khi ngắt kết nối, giữ phiên ví tự động khi F5/thanh toán trực tiếp trên Shop, hiển thị đúng `10,000 tUSDP` từ contract `0x3623...9c4f`.
 - **TC-17 (Giám sát RPC Sepolia & Ví cấp phí trên Admin Console)**: **PASSED** — Xác minh đúng `Chain ID 11155111`, đồng bộ block head và trạng thái cảnh báo gas.
 
-## Khởi chạy nhanh & Script 1-Click (Windows / Docker Compose)
-1. **Cách 1 (1-Click Batch Scripts):**
-   - Nhấp đúp `START_SPG.bat`: Khởi chạy nhanh toàn bộ 10 container (`docker compose up -d`), đẩy Prisma schema và chạy `seed.mjs` từ `signer` (~5 giây).
+## Khởi chạy nhanh từ GitHub & Script 1-Click (Docker Compose)
+1. **Clone từ GitHub & Tạo `.env` (dành cho người cài mới):**
+   ```bash
+   git clone https://github.com/QuocHuyNg/spg-stablecoin-payment-gateway.git
+   cd spg-stablecoin-payment-gateway
+   cp .env.example .env   # Windows: copy .env.example .env
+   ```
+   Điền `SEPOLIA_RPC_URL` (Alchemy/Infura) và `MASTER_MNEMONIC` (ví testnet Sepolia) vào file `.env` (tuyệt đối không commit `.env`).
+2. **Cách 1 (Windows 1-Click Batch Scripts):**
+   - Nhấp đúp `REBUILD_SPG.bat` (lần đầu hoặc sau khi sửa code): Build image, khởi chạy 10 container, đẩy Prisma schema và seed dữ liệu.
+   - Nhấp đúp `START_SPG.bat`: Khởi chạy nhanh hằng ngày (~5 giây, không build lại).
    - Nhấp đúp `STOP_SPG.bat`: Tắt toàn bộ container và dọn sạch các tiến trình chiếm cổng `3000, 3001, 3002, 4000, 4100`.
-   - Nhấp đúp `REBUILD_SPG.bat`: Build lại Docker image khi có thay đổi mã nguồn.
-2. **Cách 2 (Thủ công bằng PowerShell):**
+3. **Cách 2 (Thủ công bằng PowerShell / macOS / Linux):**
    ```powershell
    $env:COMPOSE_BAKE="false"
    docker compose up -d --build

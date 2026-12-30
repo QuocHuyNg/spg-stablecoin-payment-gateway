@@ -98,6 +98,7 @@ API_CATALOG = [
     ["API-21", "PATCH /api/v1/merchant/config/webhook-url", "MERCHANT_OWNER (JWT)", "Cho phép Chủ shop cập nhật địa chỉ webhookUrl của cửa hàng và ghi nhận vào Audit Log.", "200 OK | 400, 403"],
     ["API-22", "PATCH /api/v1/admin/merchants/{merchantId}/status", "GATEWAY_ADMIN (JWT)", "Chuyển trạng thái cửa hàng giữa ACTIVE và SUSPENDED kèm ghi Audit Log.", "200 OK | 400, 403, 404"],
     ["API-23", "PATCH /api/v1/admin/merchants/{merchantId}/webhook-url", "GATEWAY_ADMIN (JWT)", "Quản trị viên Cổng cập nhật webhookUrl cho cửa hàng và ghi Audit Log.", "200 OK | 400, 403, 404"],
+    ["API-24", "POST /api/v1/admin/watcher/resync", "GATEWAY_ADMIN (JWT)", "Kéo nhanh blockchain_checkpoints về gần Sepolia head (head - 120 blocks) khi Watcher bị lag lớn và ghi nhận ADMIN_WATCHER_RESYNCED vào Audit Log.", "201 Created | 400, 403"],
 ]
 
 ERROR_CODES = [

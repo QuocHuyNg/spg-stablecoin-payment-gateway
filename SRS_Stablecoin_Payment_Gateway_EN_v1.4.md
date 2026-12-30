@@ -1,8 +1,8 @@
 # SOFTWARE REQUIREMENTS SPECIFICATION (SRS) — STABLECOIN PAYMENT GATEWAY (SPG)
 
-- **Document ID:** `SRS-SPG-2026-EN-V1.4`
-- **Version:** `1.4 (Complete English Edition)`
-- **Release Date:** `05/12/2026`
+- **Document ID:** `SRS-SPG-2026-EN-V1.5`
+- **Version:** `1.5 (Complete English Edition — Watcher Fast-Forward & Unified Swiss Fintech UI)`
+- **Release Date:** `31/12/2026`
 - **Network & Token:** `Ethereum Sepolia • ERC-20 tUSDP (6 decimals)`
 
 ## 0. Document Control
@@ -14,6 +14,7 @@
 | 1.2 | 03/12/2026 | SPG Blockchain Team | Deployed tUSDP (6 decimals) on Ethereum Sepolia (0x36236d0Fd0466386BfeCD7E6093aed16985F9c4f), dynamic estimateGas (+25%), BullMQ 180s lock, EIP-2255 wallet switching, and live E2E verification. |
 | 1.3 | 04/12/2026 | SPG Engineering & Ops Team | Embedded Checkout inline on Shop A/B, unified HD BIP44 derivation (0 / 10-11 / 100+), Watcher 2.5s (10-block) + SSE 2s, security hardening (scrypt, rawBody HMAC, tenant Idempotency-Key, advisory locks), 18/18 tests, and 1-click scripts. |
 | 1.4 | 05/12/2026 | SPG Engineering & UI/UX Team | Removed duplicate /checkout/[invoiceCode] on gateway-web; removed Testnet notice & internal UI/SRS labels; localized 100% UI to English; added sticky Left Sidebar & 10 products/shop; upgraded Fintech backgrounds & 5-decimal ETH gas display; added API-21..23 & orthogonal English diagrams (Landscape FDD & ERD). |
+| 1.5 | 31/12/2026 | SPG Engineering & UI/UX Team | Added Watcher Smart Checkpoint Fast-Forward (`lag > 500 blocks`) & catch-up-gated expiry; added `API-24` (`POST /api/v1/admin/watcher/resync`) with Admin Fast-Sync button; fixed concurrent post-PAID overpayment refund coverage; added `pendingTxHash` anti-double-pay guard, `Remaining to Send`, and context-aware cancellation on Embedded Checkout; unified Portal, Merchant (4+3 balanced KPIs), and Admin Console under a Swiss Fintech design system (`IBM Plex Sans`, `#0B1120` + `#0F766E`). |
 
 ### 0.2. Glossary & Abbreviations
 | Full Term | Code | Definition |
@@ -492,6 +493,7 @@
 | API-21 | PATCH /api/v1/merchant/config/webhook-url | MERCHANT_OWNER (JWT) | Update Shop Webhook URL and record Audit Log. | 200 | 400, 403 |
 | API-22 | PATCH /api/v1/admin/merchants/{merchantId}/status | GATEWAY_ADMIN (JWT) | Toggle merchant status between ACTIVE and SUSPENDED + Audit Log. | 200 | 400, 403, 404 |
 | API-23 | PATCH /api/v1/admin/merchants/{merchantId}/webhook-url | GATEWAY_ADMIN (JWT) | Update merchant Webhook URL from Admin Console + Audit Log. | 200 | 400, 403, 404 |
+| API-24 | POST /api/v1/admin/watcher/resync | GATEWAY_ADMIN (JWT) | Fast-sync `blockchain_checkpoints` to `head - 120` blocks on large lag + `ADMIN_WATCHER_RESYNCED` Audit Log. | 201 | 400, 403 |
 | Code | HTTP | Trigger | Handling |
 | --- | --- | --- | --- |
 | SPG-AUTH-401 | 401 Unauthorized | Invalid HMAC signature or expired JWT token. | Reject request and require re-authentication. |

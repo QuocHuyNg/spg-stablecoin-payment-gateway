@@ -23,15 +23,18 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 
-# IDE / Temp
+# IDE / Temp / Python Cache
 .vscode/
 .idea/
 tmp/
 temp/
 *.tmp
+__pycache__/
+*.pyc
 
 # Heavy Generated Deliverables (keep Markdown & diagrams in repo)
 *.webm
 *.mp4
 *.docx
 *.pdf
+
