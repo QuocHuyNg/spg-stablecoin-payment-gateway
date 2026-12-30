@@ -46,7 +46,7 @@ ROOT = Path(r"d:\SPG")
 DIAG_EN = ROOT / "docs" / "assets" / "diagrams_en"
 DIAG_COMMON = ROOT / "docs" / "assets" / "diagrams"
 SHOT_DIR = ROOT / "docs" / "assets" / "screenshots"
-MD_OUT = ROOT / "SRS_Stablecoin_Payment_Gateway_EN_v1.4.md"
+MD_OUT = ROOT / "SRS_Stablecoin_Payment_Gateway_EN_v1.5.md"
 DOCX_OUT = ROOT / "SRS_Stablecoin_Payment_Gateway_EN_Full_v1.4.docx"
 
 REVISION_HISTORY_EN = [

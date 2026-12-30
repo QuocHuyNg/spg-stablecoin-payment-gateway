@@ -4,7 +4,7 @@ Cổng thanh toán thương mại điện tử đa cửa hàng (**Shop A — Tec
 
 ## Tài liệu Dự án
 - **Nghiệp vụ & Kiến trúc gốc**: [stablecoin-payment-gateway.md](stablecoin-payment-gateway.md)
-- **SRS chuẩn 10 mục v1.3 (Live Sepolia Verified)**: [SRS_Stablecoin_Payment_Gateway_v1.0.md](SRS_Stablecoin_Payment_Gateway_v1.0.md) | [Word (.docx)](SRS_Stablecoin_Payment_Gateway_v1.0.docx) | [PDF](SRS_Stablecoin_Payment_Gateway_v1.0.pdf)
+- **SRS chuẩn 10 mục v1.5 (Tiếng Việt / English — Live Sepolia Verified)**: [Tiếng Việt (Markdown)](SRS_Stablecoin_Payment_Gateway_v1.0.md) | [English v1.5 (Markdown)](SRS_Stablecoin_Payment_Gateway_EN_v1.5.md)
 
 ## Kiến trúc Monorepo & 10 Dịch vụ Docker Compose
 | Dịch vụ | Port | Vai trò |
