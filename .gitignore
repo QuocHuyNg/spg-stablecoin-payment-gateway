@@ -1,0 +1,37 @@
+# Environment & Secrets (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build & Framework Outputs
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# Logs & OS Artifacts
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE / Temp
+.vscode/
+.idea/
+tmp/
+temp/
+*.tmp
+
+# Heavy Generated Deliverables (keep Markdown & diagrams in repo)
+*.webm
+*.mp4
+*.docx
+*.pdf

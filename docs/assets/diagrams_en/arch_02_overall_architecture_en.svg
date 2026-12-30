@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="680" viewBox="0 0 1280 680">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111827"/>
+      </marker>
+      <marker id="uc_arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path d="M 1 1.5 L 9 5 L 1 8.5" fill="none" stroke="#111827" stroke-width="1.5"/>
+      </marker>
+    </defs>
+    <rect width="100%" height="100%" fill="#FFFFFF"/>
+    
+    <rect x="565" y="30" width="240" height="74" rx="4" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/><text x="685.0" y="59.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#111827">Ethereum Sepolia RPC</text><text x="685.0" y="80.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(ERC-20 tUSDP &amp; On-chain Events)</text>
+
+    <rect x="35" y="195" width="240" height="190" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.8"/>
+    <text x="155" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111827">Front-end (Next.js 15)</text>
+    <rect x="55" y="236" width="200" height="58" rx="4" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/><text x="155.0" y="257.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">Shop Web (SHOP-A / B)</text><text x="155.0" y="278.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">:3001 / :3002 • Embedded Checkout</text>
+    <rect x="55" y="308" width="200" height="58" rx="4" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/><text x="155.0" y="329.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="600" fill="#111827">Gateway Portal</text><text x="155.0" y="350.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">:3000 • Merchant &amp; Admin</text>
+
+    <rect x="440" y="160" width="790" height="250" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.8"/>
+    <text x="835" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Back-end (NestJS API + BullMQ Workers)</text>
+    <rect x="470" y="238" width="195" height="78" rx="4" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/><text x="567.5" y="269.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#111827">API Layer</text><text x="567.5" y="290.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(NestJS Controllers &amp; SSE)</text>
+    <rect x="735" y="238" width="205" height="78" rx="4" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/><text x="837.5" y="269.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#111827">Business Logic Layer</text><text x="837.5" y="290.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(Invoice, Refund &amp; Sweep Services)</text>
+    <rect x="1010" y="238" width="195" height="78" rx="4" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/><text x="1107.5" y="269.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#111827">Data &amp; Queue Layer</text><text x="1107.5" y="290.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(Prisma ORM &amp; BullMQ)</text>
+
+    <rect x="435" y="515" width="205" height="74" rx="4" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/><text x="537.5" y="544.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#111827">Isolated HD Signer</text><text x="537.5" y="565.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(:4100 • MASTER_MNEMONIC)</text>
+    <rect x="685" y="515" width="205" height="74" rx="4" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/><text x="787.5" y="544.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#111827">Webhook Targets</text><text x="787.5" y="565.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(Shop A / Shop B HMAC)</text>
+    <rect x="995" y="510" width="220" height="82" rx="4" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.6"/><text x="1105.0" y="543.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#111827">Database &amp; Queue</text><text x="1105.0" y="564.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(PostgreSQL 16 + Redis 7)</text>
+
+    <polyline points="275,260 470,260" fill="none" stroke="#111827" stroke-width="1.5"  marker-end="url(#arr)"/><rect x="304.0" y="239" width="136.0" height="16" rx="2" fill="#FFFFFF"/><text x="372" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827">1. Send HTTPS request</text>
+    <polyline points="470,294 275,294" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/><rect x="304.0" y="301" width="136.0" height="16" rx="2" fill="#FFFFFF"/><text x="372" y="313" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827">8. Return HTTPS / SSE</text>
+    <polyline points="665,262 735,262" fill="none" stroke="#111827" stroke-width="1.5"  marker-end="url(#arr)"/><rect x="674.0" y="239" width="52.0" height="16" rx="2" fill="#FFFFFF"/><text x="700" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827">2. Call</text>
+    <polyline points="735,292 665,292" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/><rect x="668.0" y="299" width="64.0" height="16" rx="2" fill="#FFFFFF"/><text x="700" y="311" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827">7. Return</text>
+    <polyline points="940,262 1010,262" fill="none" stroke="#111827" stroke-width="1.5"  marker-end="url(#arr)"/><rect x="946.0" y="239" width="58.0" height="16" rx="2" fill="#FFFFFF"/><text x="975" y="251" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827">3. Query</text>
+    <polyline points="1010,292 940,292" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/><rect x="943.0" y="299" width="64.0" height="16" rx="2" fill="#FFFFFF"/><text x="975" y="311" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827">6. Return</text>
+    <polyline points="1090,316 1090,510" fill="none" stroke="#111827" stroke-width="1.5"  marker-end="url(#arr)"/><rect x="965.0" y="436" width="130.0" height="16" rx="2" fill="#FFFFFF"/><text x="1030" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827">4. Persist / Enqueue</text>
+    <polyline points="1130,510 1130,316" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/><rect x="1136.0" y="436" width="64.0" height="16" rx="2" fill="#FFFFFF"/><text x="1168" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827">5. Return</text>
+
+    <polyline points="660,238 660,104" fill="none" stroke="#111827" stroke-width="1.5"  marker-end="url(#arr)"/><rect x="533.0" y="123" width="124.0" height="16" rx="2" fill="#FFFFFF"/><text x="595" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827">Poll / Broadcast Tx</text>
+    <polyline points="715,104 715,238" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/><rect x="707.0" y="123" width="166.0" height="16" rx="2" fill="#FFFFFF"/><text x="790" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827">Transfer Events / Receipts</text>
+    <polyline points="520,316 520,515" fill="none" stroke="#111827" stroke-width="1.5"  marker-end="url(#arr)"/><rect x="431.0" y="436" width="88.0" height="16" rx="2" fill="#FFFFFF"/><text x="475" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827">Invoke Signer</text>
+    <polyline points="560,515 560,316" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/><rect x="561.0" y="436" width="88.0" height="16" rx="2" fill="#FFFFFF"/><text x="605" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827">Signed Raw Tx</text>
+    <polyline points="770,316 770,515" fill="none" stroke="#111827" stroke-width="1.5"  marker-end="url(#arr)"/><rect x="673.0" y="436" width="94.0" height="16" rx="2" fill="#FFFFFF"/><text x="720" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827">Invoke Webhook</text>
+    <polyline points="810,515 810,316" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr)"/><rect x="814.0" y="436" width="82.0" height="16" rx="2" fill="#FFFFFF"/><text x="855" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827">HTTP 200 Ack</text>
+
+    <rect x="35" y="505" width="335" height="92" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="52" y="527" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0F172A">Connection Legend:</text>
+    <line x1="52" y1="548" x2="120" y2="548" stroke="#1F2937" stroke-width="1.8" marker-end="url(#arr)"/>
+    <text x="132" y="552" font-family="Arial, sans-serif" font-size="11.5" fill="#1F2937">Solid Line: Request / Call / Invoke / Query</text>
+    <line x1="52" y1="576" x2="120" y2="576" stroke="#1F2937" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+    <text x="132" y="580" font-family="Arial, sans-serif" font-size="11.5" fill="#1F2937">Dashed Line: Return / Response / Callback</text>
+    
+    </svg>

@@ -1,0 +1,128 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Inter, -apple-system, sans-serif; }
+body { background: #F1F5F9; color: #0F172A; width: 1440px; height: 900px; overflow: hidden; display: flex; flex-direction: column; }
+.topbar { height: 60px; background: #0F172A; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 3px solid #0F766E; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: 0.3px; }
+.badge-pill { background: #0F766E; color: #FFFFFF; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge-amber { background: #FEF3C7; color: #B45309; border: 1px solid #F59E0B; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.badge-green { background: #DCFCE7; color: #15803D; border: 1px solid #22C55E; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.badge-red { background: #FEE2E2; color: #B91C1C; border: 1px solid #EF4444; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.badge-blue { background: #DBEAFE; color: #1D4ED8; border: 1px solid #3B82F6; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.main { flex: 1; padding: 24px 28px; display: flex; gap: 22px; overflow: hidden; }
+.card { background: #FFFFFF; border-radius: 12px; border: 1px solid #CBD5E1; box-shadow: 0 2px 6px rgba(15,23,42,0.04); padding: 20px; }
+.card-title { font-size: 16px; font-weight: 700; color: #0F172A; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #E2E8F0; padding-bottom: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13.5px; border: none; cursor: pointer; }
+.btn-teal { background: #0F766E; color: #FFFFFF; }
+.btn-outline { background: #FFFFFF; color: #0F172A; border: 1px solid #94A3B8; }
+.btn-amber { background: #D97706; color: #FFFFFF; }
+.btn-danger { background: #DC2626; color: #FFFFFF; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #0F766E; color: #FFFFFF; text-align: left; padding: 10px 12px; font-weight: 600; }
+td { padding: 10px 12px; border-bottom: 1px solid #E2E8F0; color: #1E293B; vertical-align: middle; }
+tr:nth-child(even) td { background: #F8FAFC; }
+.mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 12.5px; background: #F1F5F9; padding: 3px 7px; border-radius: 5px; border: 1px solid #CBD5E1; }
+.kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 18px; }
+.kpi-box { background: #FFFFFF; border: 1px solid #CBD5E1; border-top: 4px solid #0F766E; border-radius: 10px; padding: 14px 16px; }
+.kpi-label { font-size: 12px; color: #64748B; font-weight: 600; text-transform: uppercase; }
+.kpi-val { font-size: 21px; font-weight: 800; color: #0F172A; margin-top: 6px; }
+.kpi-sub { font-size: 11.5px; color: #0F766E; margin-top: 4px; font-weight: 600; }
+.progress-wrap { width: 100%; background: #E2E8F0; height: 14px; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+.progress-fill { background: linear-gradient(90deg, #0F766E, #14B8A6); height: 100%; border-radius: 999px; }
+.field-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #E2E8F0; font-size: 13.5px; }
+.field-label { color: #64748B; font-weight: 500; }
+.field-val { color: #0F172A; font-weight: 700; }
+</style></head><body>
+    <div class="topbar">
+      <div class="brand"><span>SPG CHECKOUT — CỔNG THANH TOÁN STABLECOIN</span><span class="badge-pill">BIP44 HD Wallet Isolated Address</span></div>
+      <div style="display:flex;gap:14px;align-items:center;">
+        <span class="badge-blue">Ví Web3 đã kết nối: 0x71C8...9A2F (MetaMask - Sepolia)</span>
+        <span class="badge-amber">Thời hạn còn lại: 11:42 (Đã gia hạn 1/1 lần)</span>
+      </div>
+    </div>
+    <div class="main">
+      <div class="card" style="width: 520px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="card-title"><span>UI-01: Thông tin Hóa đơn & Địa chỉ Ví nhận riêng</span><span class="badge-amber">Đang xác nhận / Trả nhiều lần</span></div>
+          <div class="field-row"><span class="field-label">Tên cửa hàng:</span><span class="field-val">Shop A — TechGear VN (Mã: SHOP-A)</span></div>
+          <div class="field-row"><span class="field-label">Mã đơn hàng / Mã hóa đơn:</span><span class="field-val"><span class="mono">SHOP-A-002</span> / <span class="mono">INV-2026-0002</span></span></div>
+          <div class="field-row"><span class="field-label">Mạng lưới & Hợp đồng Token:</span><span class="field-val">Ethereum Sepolia • <span class="mono">USDT-TEST (0x9fE4...67e1)</span></span></div>
+          <div class="field-row"><span class="field-label">Địa chỉ ví hóa đơn (HD BIP44):</span><span class="field-val mono" style="color:#0F766E;">0x4B20993Bc481177ec7E8f571ceCaE8A9e22C02db</span></div>
+          <div class="field-row"><span class="field-label">Tổng số tiền cần thanh toán:</span><span class="field-val" style="font-size:16px;">20.000000 USDT-TEST</span></div>
+          <div class="field-row"><span class="field-label">Số tiền đã nhận (Đúng hạn):</span><span class="field-val" style="color:#15803D;">12.000000 USDT-TEST (Đã đủ 40/40 xác nhận)</span></div>
+          <div class="field-row"><span class="field-label">Khoản chuyển bổ sung đang chờ:</span><span class="field-val" style="color:#D97706;">8.000000 USDT-TEST (Đang xác nhận: 28/40 blocks)</span></div>
+          <div class="field-row"><span class="field-label">Số tiền còn thiếu cần chuyển thêm:</span><span class="field-val" style="color:#0F766E;">0.000000 USDT-TEST (Chờ đủ 40 xác nhận)</span></div>
+
+          <div style="margin-top:14px;display:flex;gap:14px;align-items:center;background:#F8FAFC;padding:12px;border-radius:10px;border:1px solid #CBD5E1;">
+            <div style="width:108px;height:108px;background:#0F172A;color:#FFF;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center;border-radius:8px;padding:8px;font-family:monospace;">[QR EIP-681]<br>ethereum:0x9fE4<br>/transfer?<br>address=0x4B20<br>&uint256=8e6</div>
+            <div style="flex:1;font-size:12.5px;color:#334155;line-height:1.5;">
+              <b>Thanh toán qua Ví kết nối hoặc Quét mã QR</b><br>
+              • Tự động điền sẵn hợp đồng Token, địa chỉ nhận riêng và số tiền còn thiếu.<br>
+              • Giao dịch vào block trước thời hạn vẫn tiếp tục đếm đủ 40 xác nhận sau khi hết giờ.
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-teal" style="flex:1;">Ký & Gửi Token qua Ví đã kết nối (wagmi/viem)</button>
+          <button class="btn btn-outline">Sao chép Địa chỉ</button>
+        </div>
+      </div>
+
+      <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div class="card-title"><span>Tiến độ Xác nhận Chuỗi khối Trực tiếp (SSE Stream — Tiêu chuẩn 40 Xác nhận)</span><span class="badge-green">SSE Connected</span></div>
+          <div style="margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span>Tổng tiến độ công nhận thanh toán (Cộng dồn 2 khoản chuyển: 12.00 + 8.00 = 20.00 USDT-TEST)</span>
+              <span style="color:#0F766E;">Khoản #2: 28 / 40 Xác nhận (70%)</span>
+            </div>
+            <div class="progress-wrap"><div class="progress-fill" style="width: 70%;"></div></div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Đợt chuyển</th>
+                <th>Mã giao dịch (TxHash) & Log Index</th>
+                <th>Block & Thời điểm vào Block</th>
+                <th>Số tiền</th>
+                <th>Tiến độ Xác nhận</th>
+                <th>Trình khám phá</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Lần #1</b></td>
+                <td><span class="mono">0x8a3f...c912 (logIndex: 0)</span></td>
+                <td>Block #7102400 • 01:12:04 (Đúng hạn)</td>
+                <td><b>12.00 USDT</b></td>
+                <td><span class="badge-green">40 / 40 (Đã xác nhận)</span></td>
+                <td><span style="color:#0F766E;font-weight:600;text-decoration:underline;">Sepolia Etherscan ↗</span></td>
+              </tr>
+              <tr>
+                <td><b>Lần #2</b></td>
+                <td><span class="mono">0x5d19...e408 (logIndex: 2)</span></td>
+                <td>Block #7102455 • 01:23:18 (Trong hạn gia hạn)</td>
+                <td><b>8.00 USDT</b></td>
+                <td><span class="badge-amber">28 / 40 (Đang xác nhận)</span></td>
+                <td><span style="color:#0F766E;font-weight:600;text-decoration:underline;">Sepolia Etherscan ↗</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top:18px;padding:14px;background:#FFFBEB;border:1px solid #F59E0B;border-radius:10px;">
+            <div style="font-weight:700;color:#B45309;font-size:13.5px;margin-bottom:6px;">UI-02: Khu vực Yêu cầu Hoàn tiền / Cung cấp Địa chỉ Ví nhận hoàn</div>
+            <div style="font-size:12.5px;color:#78350F;margin-bottom:10px;">Khi phát sinh khoản trả thừa, hủy đơn hoặc từ chối thanh toán, khách hàng xác minh bằng tài khoản mua hàng tại Shop và nhập địa chỉ ví nhận hoàn tại đây (địa chỉ được phép sửa khi <b>Chờ duyệt</b> và bị khóa cứng ngay sau khi Chủ shop duyệt):</div>
+            <div style="display:flex;gap:10px;">
+              <input type="text" value="0x71C8656EC7ab88b098defB751B7401B5f6d89A2F" style="flex:1;padding:9px 12px;border:1px solid #CBD5E1;border-radius:6px;font-family:monospace;font-size:13px;" readonly />
+              <button class="btn btn-amber">Lưu / Cập nhật Địa chỉ Hoàn</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid #E2E8F0;font-size:12.5px;color:#475569;">
+          <span>Bạn có thể đóng trang này bất kỳ lúc nào; Watcher vẫn tiếp tục theo dõi trên chuỗi khối.</span>
+          <button class="btn btn-outline">← Quay lại Website Shop A (Đơn hàng của tôi)</button>
+        </div>
+      </div>
+    </div>
+    </body></html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Inter, -apple-system, sans-serif; }
+body { background: #F1F5F9; color: #0F172A; width: 1440px; height: 900px; overflow: hidden; display: flex; flex-direction: column; }
+.topbar { height: 60px; background: #0F172A; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 3px solid #0F766E; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: 0.3px; }
+.badge-pill { background: #0F766E; color: #FFFFFF; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge-amber { background: #FEF3C7; color: #B45309; border: 1px solid #F59E0B; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.badge-green { background: #DCFCE7; color: #15803D; border: 1px solid #22C55E; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.badge-red { background: #FEE2E2; color: #B91C1C; border: 1px solid #EF4444; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.badge-blue { background: #DBEAFE; color: #1D4ED8; border: 1px solid #3B82F6; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.main { flex: 1; padding: 24px 28px; display: flex; gap: 22px; overflow: hidden; }
+.card { background: #FFFFFF; border-radius: 12px; border: 1px solid #CBD5E1; box-shadow: 0 2px 6px rgba(15,23,42,0.04); padding: 20px; }
+.card-title { font-size: 16px; font-weight: 700; color: #0F172A; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #E2E8F0; padding-bottom: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13.5px; border: none; cursor: pointer; }
+.btn-teal { background: #0F766E; color: #FFFFFF; }
+.btn-outline { background: #FFFFFF; color: #0F172A; border: 1px solid #94A3B8; }
+.btn-amber { background: #D97706; color: #FFFFFF; }
+.btn-danger { background: #DC2626; color: #FFFFFF; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #0F766E; color: #FFFFFF; text-align: left; padding: 10px 12px; font-weight: 600; }
+td { padding: 10px 12px; border-bottom: 1px solid #E2E8F0; color: #1E293B; vertical-align: middle; }
+tr:nth-child(even) td { background: #F8FAFC; }
+.mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 12.5px; background: #F1F5F9; padding: 3px 7px; border-radius: 5px; border: 1px solid #CBD5E1; }
+.kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 18px; }
+.kpi-box { background: #FFFFFF; border: 1px solid #CBD5E1; border-top: 4px solid #0F766E; border-radius: 10px; padding: 14px 16px; }
+.kpi-label { font-size: 12px; color: #64748B; font-weight: 600; text-transform: uppercase; }
+.kpi-val { font-size: 21px; font-weight: 800; color: #0F172A; margin-top: 6px; }
+.kpi-sub { font-size: 11.5px; color: #0F766E; margin-top: 4px; font-weight: 600; }
+.progress-wrap { width: 100%; background: #E2E8F0; height: 14px; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+.progress-fill { background: linear-gradient(90deg, #0F766E, #14B8A6); height: 100%; border-radius: 999px; }
+.field-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #E2E8F0; font-size: 13.5px; }
+.field-label { color: #64748B; font-weight: 500; }
+.field-val { color: #0F172A; font-weight: 700; }
+</style></head><body>
+    <div class="topbar">
+      <div class="brand"><span>SHOP-A STOREFRONT (TECHGEAR VN)</span><span class="badge-pill">Tích hợp Cổng Stablecoin SPG</span></div>
+      <div style="display:flex;gap:18px;align-items:center;font-size:13.5px;">
+        <span>Tài khoản khách: <b>khachhang.a@techgear.vn</b> (Đã xác minh chủ đơn)</span>
+        <span class="badge-green">Mạng thử nghiệm: Ethereum Sepolia</span>
+      </div>
+    </div>
+    <div class="main">
+      <div class="card" style="width: 440px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="card-title"><span>UI-00: Đặt đơn hàng & Chọn phương thức thanh toán</span><span class="badge-blue">SHOP-A</span></div>
+          <div class="field-row"><span class="field-label">Mã đơn hàng cửa hàng:</span><span class="field-val mono">SHOP-A-001</span></div>
+          <div class="field-row"><span class="field-label">Sản phẩm:</span><span class="field-val">Bàn phím cơ Keychron Q1 Pro Wireless</span></div>
+          <div class="field-row"><span class="field-label">Tổng tiền thanh toán:</span><span class="field-val" style="color:#0F766E;font-size:16px;">20.00 USDT-TEST (ERC-20)</span></div>
+          <div style="margin-top:16px;padding:12px;background:#F0FDFA;border:1px solid #0F766E;border-radius:8px;">
+            <div style="font-weight:700;color:#0F766E;font-size:13.5px;margin-bottom:6px;">[x] Thanh toán bằng Stablecoin (ERC-20 trên Ethereum Sepolia)</div>
+            <div style="font-size:12px;color:#334155;line-height:1.45;">• Cấp địa chỉ ví HD BIP44 riêng biệt cho lượt thanh toán.<br>• Thời hạn chuyển tiền: 15 phút (xét theo thời điểm vào block).<br>• Bấm lặp nút thanh toán sẽ mở lại hóa đơn đang hiệu lực.</div>
+          </div>
+        </div>
+        <div>
+          <button class="btn btn-teal" style="width:100%;padding:13px;font-size:14.5px;">Thanh toán bằng Stablecoin (Mở / Tiếp tục Hóa đơn INV-2026-0001)</button>
+        </div>
+      </div>
+
+      <div class="card" style="flex:1;">
+        <div class="card-title"><span>UI-03: Đơn hàng của tôi (Đồng bộ Webhook tự động & Quản lý Hủy / Hoàn tiền)</span><span class="badge-pill">Tài khoản: khachhang.a@techgear.vn</span></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Mã đơn Shop</th>
+              <th>Mã hóa đơn Cổng</th>
+              <th>Số tiền</th>
+              <th>Đã nhận / Xác nhận</th>
+              <th>Trạng thái Đơn hàng</th>
+              <th>Trạng thái Hóa đơn</th>
+              <th>Thao tác Khách hàng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono">SHOP-A-001</span></td>
+              <td><span class="mono">INV-2026-0001</span></td>
+              <td><b>20.00 USDT</b></td>
+              <td>20.00 USDT (40/40)</td>
+              <td><span class="badge-green">Chờ chuẩn bị hàng</span></td>
+              <td><span class="badge-green">Đã thanh toán</span></td>
+              <td><button class="btn btn-danger" style="padding:6px 10px;font-size:12px;">Yêu cầu hủy & Hoàn tiền</button></td>
+            </tr>
+            <tr>
+              <td><span class="mono">SHOP-A-002</span></td>
+              <td><span class="mono">INV-2026-0002</span></td>
+              <td><b>20.00 USDT</b></td>
+              <td>12.00 USDT (40/40)<br><span style="color:#B45309;font-size:11.5px;">Còn thiếu: 8.00 USDT</span></td>
+              <td><span class="badge-amber">Chờ thanh toán</span></td>
+              <td><span class="badge-amber">Trả thiếu (Đã gia hạn +15p)</span></td>
+              <td><button class="btn btn-teal" style="padding:6px 10px;font-size:12px;">Mở lại Checkout (Trả bù 8 USDT)</button></td>
+            </tr>
+            <tr>
+              <td><span class="mono">SHOP-A-003</span></td>
+              <td><span class="mono">INV-2026-0003</span></td>
+              <td><b>20.00 USDT</b></td>
+              <td>22.00 USDT (40/40)<br><span style="color:#0F766E;font-size:11.5px;">Trả thừa: +2.00 USDT</span></td>
+              <td><span class="badge-green">Chờ chuẩn bị hàng</span></td>
+              <td><span class="badge-green">Đã thanh toán</span></td>
+              <td><button class="btn btn-amber" style="padding:6px 10px;font-size:12px;">Nhập ví nhận hoàn 2.00 USDT</button></td>
+            </tr>
+            <tr>
+              <td><span class="mono">SHOP-A-004</span></td>
+              <td><span class="mono">INV-2026-0004</span></td>
+              <td><b>50.00 USDT</b></td>
+              <td>0.00 USDT (Hết hạn)</td>
+              <td><span class="badge-red">Hết hạn lượt cũ</span></td>
+              <td><span class="badge-red">Hết hạn (Chưa nhận tiền)</span></td>
+              <td><button class="btn btn-outline" style="padding:6px 10px;font-size:12px;">Tạo lượt thanh toán mới</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:16px;padding:14px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;color:#0F172A;">Chi tiết Yêu cầu Hoàn tiền đang mở: <span class="mono">REF-2026-0019</span> (Đơn <span class="mono">SHOP-A-003</span> — Hoàn trả thừa 2.00 USDT)</div>
+            <div style="font-size:12.5px;color:#475569;margin-top:4px;">Trạng thái: <b>Chờ duyệt (PENDING_APPROVAL)</b> — Bạn vẫn được phép chỉnh sửa địa chỉ ví nhận hoàn trước khi Chủ shop bấm Duyệt.</div>
+          </div>
+          <button class="btn btn-teal">Cập nhật địa chỉ ví nhận hoàn</button>
+        </div>
+      </div>
+    </div>
+    </body></html>

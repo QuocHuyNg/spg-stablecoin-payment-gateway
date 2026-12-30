@@ -1,0 +1,221 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Inter, -apple-system, sans-serif; }
+body { background: #F1F5F9; color: #0F172A; width: 1440px; height: 900px; overflow: hidden; display: flex; flex-direction: column; }
+.topbar { height: 60px; background: #0F172A; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-bottom: 3px solid #0F766E; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: 0.3px; }
+.badge-pill { background: #0F766E; color: #FFFFFF; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge-amber { background: #FEF3C7; color: #B45309; border: 1px solid #F59E0B; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.badge-green { background: #DCFCE7; color: #15803D; border: 1px solid #22C55E; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.badge-red { background: #FEE2E2; color: #B91C1C; border: 1px solid #EF4444; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.badge-blue { background: #DBEAFE; color: #1D4ED8; border: 1px solid #3B82F6; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+.main { flex: 1; padding: 24px 28px; display: flex; gap: 22px; overflow: hidden; }
+.card { background: #FFFFFF; border-radius: 12px; border: 1px solid #CBD5E1; box-shadow: 0 2px 6px rgba(15,23,42,0.04); padding: 20px; }
+.card-title { font-size: 16px; font-weight: 700; color: #0F172A; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #E2E8F0; padding-bottom: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13.5px; border: none; cursor: pointer; }
+.btn-teal { background: #0F766E; color: #FFFFFF; }
+.btn-outline { background: #FFFFFF; color: #0F172A; border: 1px solid #94A3B8; }
+.btn-amber { background: #D97706; color: #FFFFFF; }
+.btn-danger { background: #DC2626; color: #FFFFFF; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: #0F766E; color: #FFFFFF; text-align: left; padding: 10px 12px; font-weight: 600; }
+td { padding: 10px 12px; border-bottom: 1px solid #E2E8F0; color: #1E293B; vertical-align: middle; }
+tr:nth-child(even) td { background: #F8FAFC; }
+.mono { font-family: 'Consolas', 'Courier New', monospace; font-size: 12.5px; background: #F1F5F9; padding: 3px 7px; border-radius: 5px; border: 1px solid #CBD5E1; }
+.kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 18px; }
+.kpi-box { background: #FFFFFF; border: 1px solid #CBD5E1; border-top: 4px solid #0F766E; border-radius: 10px; padding: 14px 16px; }
+.kpi-label { font-size: 12px; color: #64748B; font-weight: 600; text-transform: uppercase; }
+.kpi-val { font-size: 21px; font-weight: 800; color: #0F172A; margin-top: 6px; }
+.kpi-sub { font-size: 11.5px; color: #0F766E; margin-top: 4px; font-weight: 600; }
+.progress-wrap { width: 100%; background: #E2E8F0; height: 14px; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+.progress-fill { background: linear-gradient(90deg, #0F766E, #14B8A6); height: 100%; border-radius: 999px; }
+.field-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #E2E8F0; font-size: 13.5px; }
+.field-label { color: #64748B; font-weight: 500; }
+.field-val { color: #0F172A; font-weight: 700; }
+</style></head><body>
+    <div class="topbar">
+      <div class="brand"><span>SPG MERCHANT DASHBOARD — SHOP A (TECHGEAR VN)</span><span class="badge-pill">Dữ liệu cô lập theo Shop (Multi-Tenant RBAC)</span></div>
+      <div style="display:flex;gap:16px;align-items:center;font-size:13px;">
+        <span>Ví tổng cố định: <span class="mono" style="color:#0F172A;">0x99A1...F801</span></span>
+        <span>Ví hoàn riêng: <span class="mono" style="color:#0F172A;">0x33B7...C410 (Số dư: 145.00 USDT)</span></span>
+        <span class="badge-green">Vai trò: Chủ Shop (owner@shop-a.vn)</span>
+      </div>
+    </div>
+    <div style="padding: 18px 28px 0 28px;">
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">1. Doanh thu bán hàng</div>
+          <div class="kpi-val">1,240.00 USDT</div>
+          <div class="kpi-sub">Không gộp khoản trả thừa</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">2. Đã gom về Ví tổng</div>
+          <div class="kpi-val">1,182.00 USDT</div>
+          <div class="kpi-sub">Bao gồm cả 2.00 USDT trả thừa</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">3. Chờ gom / Chờ cấp phí</div>
+          <div class="kpi-val">60.00 USDT</div>
+          <div class="kpi-sub">3 hóa đơn (1 HĐ chờ cấp ETH)</div>
+        </div>
+        <div class="kpi-box" style="border-top-color:#D97706;">
+          <div class="kpi-label">4. Nghĩa vụ phải hoàn</div>
+          <div class="kpi-val" style="color:#D97706;">34.00 USDT</div>
+          <div class="kpi-sub">Tách biệt khỏi doanh thu bán</div>
+        </div>
+        <div class="kpi-box" style="border-top-color:#DC2626;">
+          <div class="kpi-label">5. Cần đối soát / Chờ duyệt hoàn</div>
+          <div class="kpi-val" style="color:#DC2626;">04 yêu cầu</div>
+          <div class="kpi-sub">2 Đối soát • 2 Hoàn chờ duyệt</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">6. Tổng chi phí Gas ETH</div>
+          <div class="kpi-val">0.0184 ETH</div>
+          <div class="kpi-sub">Cấp phí gom & phí hoàn Shop chịu</div>
+        </div>
+      </div>
+    </div>
+    <div class="main" style="padding-top:0;">
+      <div class="card" style="flex: 1.15;">
+        <div class="card-title"><span>UI-05: Bàn làm việc Đối soát Hóa đơn Bất thường (Trả thiếu hết hạn / Tiền đến muộn)</span><span class="badge-amber">2 Hóa đơn cần quyết định</span></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Mã Hóa đơn / Đơn</th>
+              <th>Tình trạng bất thường</th>
+              <th>Cần trả / Thực nhận</th>
+              <th>Vị trí tiền hiện tại</th>
+              <th>Gia hạn</th>
+              <th>Quyết định của Chủ Shop</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono">INV-2026-0005</span><br><span style="font-size:11.5px;color:#64748B;">Đơn: SHOP-A-005</span></td>
+              <td><span class="badge-amber">Trả thiếu rồi hết hạn</span></td>
+              <td>Cần: 40.00 USDT<br><b>Nhận: 30.00 USDT (40/40)</b></td>
+              <td>Giữ tại Ví hóa đơn<br><span class="mono">0x81A2...1109</span></td>
+              <td><b>0 / 1 lần</b><br>(Còn quyền gia hạn)</td>
+              <td>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-teal" style="padding:5px 9px;font-size:11.5px;">Gia hạn +15p (Lần 1)</button>
+                  <button class="btn btn-danger" style="padding:5px 9px;font-size:11.5px;">Từ chối & Hoàn 30 USDT</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><span class="mono">INV-2026-0006</span><br><span style="font-size:11.5px;color:#64748B;">Đơn: SHOP-A-006</span></td>
+              <td><span class="badge-blue">Chuyển tiền muộn sau hạn</span></td>
+              <td>Cần: 25.00 USDT<br><b>Nhận: 25.00 USDT (40/40)</b></td>
+              <td>Giữ tại Ví hóa đơn<br><span class="mono">0x62F0...883C</span></td>
+              <td>Không áp dụng</td>
+              <td>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-teal" style="padding:5px 9px;font-size:11.5px;">Chấp nhận & Gom tiền</button>
+                  <button class="btn btn-danger" style="padding:5px 9px;font-size:11.5px;">Từ chối & Hoàn 25 USDT</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="card-title" style="margin-top:16px;"><span>Theo dõi Tiến độ Gom quỹ (Auto-Sweep) & Trạng thái Webhook</span><span class="badge-blue">Độc lập với trạng thái Đơn hàng</span></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Mã Hóa đơn</th>
+              <th>Số tiền gom</th>
+              <th>Trạng thái Thanh toán</th>
+              <th>Trạng thái Gom quỹ</th>
+              <th>TxHash Gom & Phí ETH</th>
+              <th>Webhook tới Shop</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono">INV-2026-0001</span></td>
+              <td>20.00 USDT</td>
+              <td><span class="badge-green">Đã thanh toán</span></td>
+              <td><span class="badge-green">Hoàn tất (COMPLETED)</span></td>
+              <td><span class="mono">0x91c4...77a1</span> (0.00042 ETH)</td>
+              <td><span class="badge-green">Thành công (HTTP 200)</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono">INV-2026-0003</span></td>
+              <td>22.00 USDT (Gom cả dư)</td>
+              <td><span class="badge-green">Đã thanh toán</span></td>
+              <td><span class="badge-amber">Chờ cấp phí (AWAITING_GAS)</span></td>
+              <td>Đang chờ Ví cấp phí (Quét 60s)</td>
+              <td><span class="badge-red">Hết lượt tự gửi (5/5)</span> <button class="btn btn-outline" style="padding:3px 7px;font-size:11px;">Gửi lại</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="flex: 0.85;">
+        <div class="card-title"><span>UI-06: Phê duyệt Hoàn tiền (Chống bấm duyệt lặp & Định tuyến 2 nguồn)</span><span class="badge-red">2 Yêu cầu chờ duyệt</span></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Mã Hoàn / Lý do</th>
+              <th>Số tiền hoàn</th>
+              <th>Nguồn tiền trích hoàn</th>
+              <th>Ví khách nhận (Khóa sau duyệt)</th>
+              <th>Trạng thái / Hành động</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono">REF-2026-0019</span><br><span style="font-size:11.5px;">Trả thừa (22/20 USDT)</span></td>
+              <td><b>2.00 USDT</b></td>
+              <td><span class="badge-blue">Ví hoàn riêng Shop A</span><br><span style="font-size:11px;">(Do 22 USDT đã gom)</span></td>
+              <td><span class="mono">0x71C8...9A2F</span><br><span style="font-size:11px;color:#15803D;">Đã xác minh chủ đơn</span></td>
+              <td><button class="btn btn-teal" style="padding:6px 10px;font-size:12px;">Duyệt hoàn 2.00 USDT</button></td>
+            </tr>
+            <tr>
+              <td><span class="mono">REF-2026-0020</span><br><span style="font-size:11.5px;">Sau gia hạn vẫn thiếu</span></td>
+              <td><b>12.00 USDT</b></td>
+              <td><span class="badge-amber">Trực tiếp Ví hóa đơn</span><br><span style="font-size:11px;">(Đang giữ tại Ví HĐ)</span></td>
+              <td><span class="mono">0x44E1...2B90</span><br><span style="font-size:11px;color:#15803D;">Đã xác minh chủ đơn</span></td>
+              <td><button class="btn btn-teal" style="padding:6px 10px;font-size:12px;">Duyệt hoàn 12.00 USDT</button></td>
+            </tr>
+            <tr>
+              <td><span class="mono">REF-2026-0018</span><br><span style="font-size:11.5px;">Hủy đơn sau thanh toán</span></td>
+              <td><b>20.00 USDT</b></td>
+              <td><span class="badge-blue">Ví hoàn riêng Shop A</span></td>
+              <td><span class="mono">0x19A0...8C11</span> (Đã khóa)</td>
+              <td><span class="badge-amber">Chờ bổ sung tiền (Quét 60s)</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="card-title" style="margin-top:16px;"><span>Quản lý Nhân viên Shop A (Phân quyền Chủ shop vs Nhân viên)</span><button class="btn btn-outline" style="padding:4px 10px;font-size:12px;">+ Tạo Nhân viên</button></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Tài khoản Nhân viên</th>
+              <th>Vai trò</th>
+              <th>Quyền hạn nghiệp vụ</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>nhanvien01@shop-a.vn</b></td>
+              <td>Nhân viên Shop</td>
+              <td>Tra cứu HĐ, Chuẩn bị hàng, Tạo đề nghị hoàn (Không được duyệt)</td>
+              <td><span class="badge-green">Đang hoạt động</span></td>
+              <td><button class="btn btn-danger" style="padding:4px 8px;font-size:11.5px;">Khóa tài khoản</button></td>
+            </tr>
+            <tr>
+              <td><b>nhanvien02@shop-a.vn</b></td>
+              <td>Nhân viên Shop</td>
+              <td>Tra cứu HĐ, Chuẩn bị hàng, Tạo đề nghị hoàn</td>
+              <td><span class="badge-red">Đã khóa</span></td>
+              <td><button class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;">Mở khóa</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </body></html>

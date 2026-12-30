@@ -1,0 +1,249 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: spg-postgres
+    environment:
+      POSTGRES_USER: spg_user
+      POSTGRES_PASSWORD: spg_pass
+      POSTGRES_DB: spg_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spg_user -d spg_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - spg-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: spg-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - spg-net
+
+  signer:
+    build:
+      context: .
+      dockerfile: apps/signer/Dockerfile
+    container_name: spg-signer
+    env_file: .env
+    environment:
+      PORT: 4100
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:4100/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - spg-net
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: spg-api
+    command: ["node", "apps/backend/dist/main.js"]
+    env_file: .env
+    environment:
+      # Isolate MASTER_MNEMONIC strictly inside signer container (NFR-09)
+      MASTER_MNEMONIC: ""
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      signer:
+        condition: service_healthy
+    networks:
+      - spg-net
+
+  watcher:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: spg-watcher
+    command: ["node", "apps/backend/dist/watcher.main.js"]
+    env_file: .env
+    environment:
+      MASTER_MNEMONIC: ""
+      SIGNER_INTERNAL_TOKEN: ""
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - spg-net
+
+  tx-worker:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: spg-tx-worker
+    command: ["node", "apps/backend/dist/tx-worker.main.js"]
+    env_file: .env
+    environment:
+      MASTER_MNEMONIC: ""
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      signer:
+        condition: service_healthy
+    networks:
+      - spg-net
+
+  webhook-worker:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: spg-webhook-worker
+    command: ["node", "apps/backend/dist/webhook-worker.main.js"]
+    env_file: .env
+    environment:
+      MASTER_MNEMONIC: ""
+      SIGNER_INTERNAL_TOKEN: ""
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - spg-net
+
+  gateway-web:
+    build:
+      context: .
+      dockerfile: apps/gateway-web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:4000
+        NEXT_PUBLIC_CHAIN_ID: ${CHAIN_ID:-11155111}
+        NEXT_PUBLIC_TOKEN_ADDRESS: ${TOKEN_CONTRACT_ADDRESS:-0x36236d0Fd0466386BfeCD7E6093aed16985F9c4f}
+        NEXT_PUBLIC_TOKEN_SYMBOL: ${TOKEN_SYMBOL:-tUSDP}
+        NEXT_PUBLIC_TOKEN_DECIMALS: ${TOKEN_DECIMALS:-6}
+        NEXT_PUBLIC_EXPLORER_URL: ${SEPOLIA_EXPLORER_URL:-https://sepolia.etherscan.io}
+    container_name: spg-gateway-web
+    env_file: .env
+    environment:
+      MASTER_MNEMONIC: ""
+      SIGNER_INTERNAL_TOKEN: ""
+      JWT_SECRET: ""
+      RETURN_TOKEN_SECRET: ""
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+      NEXT_PUBLIC_CHAIN_ID: ${CHAIN_ID:-11155111}
+      NEXT_PUBLIC_TOKEN_ADDRESS: ${TOKEN_CONTRACT_ADDRESS:-0x36236d0Fd0466386BfeCD7E6093aed16985F9c4f}
+      NEXT_PUBLIC_TOKEN_SYMBOL: ${TOKEN_SYMBOL:-tUSDP}
+      NEXT_PUBLIC_TOKEN_DECIMALS: ${TOKEN_DECIMALS:-6}
+      NEXT_PUBLIC_EXPLORER_URL: ${SEPOLIA_EXPLORER_URL:-https://sepolia.etherscan.io}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    networks:
+      - spg-net
+
+  shop-a:
+    build:
+      context: .
+      dockerfile: apps/shop-web/Dockerfile
+      args:
+        NEXT_PUBLIC_GATEWAY_URL: http://localhost:3000
+        NEXT_PUBLIC_API_URL: http://localhost:4000
+        NEXT_PUBLIC_EXPLORER_URL: ${SEPOLIA_EXPLORER_URL:-https://sepolia.etherscan.io}
+        NEXT_PUBLIC_CHAIN_ID: ${CHAIN_ID:-11155111}
+        NEXT_PUBLIC_TOKEN_ADDRESS: ${TOKEN_CONTRACT_ADDRESS:-0x36236d0Fd0466386BfeCD7E6093aed16985F9c4f}
+        NEXT_PUBLIC_TOKEN_SYMBOL: ${TOKEN_SYMBOL:-tUSDP}
+        NEXT_PUBLIC_TOKEN_DECIMALS: ${TOKEN_DECIMALS:-6}
+    container_name: spg-shop-a
+    env_file: .env
+    environment:
+      MASTER_MNEMONIC: ""
+      SIGNER_INTERNAL_TOKEN: ""
+      JWT_SECRET: ""
+      PORT: 3001
+      SHOP_CODE: SHOP-A
+      SHOP_NAME: "Shop A — TechGear VN"
+      SPG_API_INTERNAL_URL: http://api:4000
+      NEXT_PUBLIC_GATEWAY_URL: http://localhost:3000
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+      NEXT_PUBLIC_EXPLORER_URL: ${SEPOLIA_EXPLORER_URL:-https://sepolia.etherscan.io}
+      NEXT_PUBLIC_CHAIN_ID: ${CHAIN_ID:-11155111}
+      NEXT_PUBLIC_TOKEN_ADDRESS: ${TOKEN_CONTRACT_ADDRESS:-0x36236d0Fd0466386BfeCD7E6093aed16985F9c4f}
+      NEXT_PUBLIC_TOKEN_SYMBOL: ${TOKEN_SYMBOL:-tUSDP}
+      NEXT_PUBLIC_TOKEN_DECIMALS: ${TOKEN_DECIMALS:-6}
+    volumes:
+      - shopadata:/app/data
+    ports:
+      - "3001:3001"
+    depends_on:
+      - api
+    networks:
+      - spg-net
+
+  shop-b:
+    build:
+      context: .
+      dockerfile: apps/shop-web/Dockerfile
+      args:
+        NEXT_PUBLIC_GATEWAY_URL: http://localhost:3000
+        NEXT_PUBLIC_API_URL: http://localhost:4000
+        NEXT_PUBLIC_EXPLORER_URL: ${SEPOLIA_EXPLORER_URL:-https://sepolia.etherscan.io}
+        NEXT_PUBLIC_CHAIN_ID: ${CHAIN_ID:-11155111}
+        NEXT_PUBLIC_TOKEN_ADDRESS: ${TOKEN_CONTRACT_ADDRESS:-0x36236d0Fd0466386BfeCD7E6093aed16985F9c4f}
+        NEXT_PUBLIC_TOKEN_SYMBOL: ${TOKEN_SYMBOL:-tUSDP}
+        NEXT_PUBLIC_TOKEN_DECIMALS: ${TOKEN_DECIMALS:-6}
+    container_name: spg-shop-b
+    env_file: .env
+    environment:
+      MASTER_MNEMONIC: ""
+      SIGNER_INTERNAL_TOKEN: ""
+      JWT_SECRET: ""
+      PORT: 3002
+      SHOP_CODE: SHOP-B
+      SHOP_NAME: "Shop B — FashionHub Global"
+      SPG_API_INTERNAL_URL: http://api:4000
+      NEXT_PUBLIC_GATEWAY_URL: http://localhost:3000
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+      NEXT_PUBLIC_EXPLORER_URL: ${SEPOLIA_EXPLORER_URL:-https://sepolia.etherscan.io}
+      NEXT_PUBLIC_CHAIN_ID: ${CHAIN_ID:-11155111}
+      NEXT_PUBLIC_TOKEN_ADDRESS: ${TOKEN_CONTRACT_ADDRESS:-0x36236d0Fd0466386BfeCD7E6093aed16985F9c4f}
+      NEXT_PUBLIC_TOKEN_SYMBOL: ${TOKEN_SYMBOL:-tUSDP}
+      NEXT_PUBLIC_TOKEN_DECIMALS: ${TOKEN_DECIMALS:-6}
+    volumes:
+      - shopbdata:/app/data
+    ports:
+      - "3002:3002"
+    depends_on:
+      - api
+    networks:
+      - spg-net
+
+volumes:
+  pgdata:
+  redisdata:
+  shopadata:
+  shopbdata:
+
+networks:
+  spg-net:
+    driver: bridge
+

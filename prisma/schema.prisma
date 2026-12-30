@@ -1,0 +1,277 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Merchant {
+  id           String   @id @default(uuid()) @db.Uuid
+  merchantCode String   @unique @map("merchant_code") @db.VarChar(32)
+  name         String   @db.VarChar(120)
+  status       String   @default("ACTIVE") @db.VarChar(20)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  config            MerchantConfig?
+  users             User[]
+  orders            Order[]
+  invoices          Invoice[]
+  hdWalletAddresses HdWalletAddress[]
+  sweepTasks        SweepTask[]
+  refundRequests    RefundRequest[]
+  webhookDeliveries WebhookDelivery[]
+  auditLogs         AuditLog[]
+
+  @@map("merchants")
+}
+
+model MerchantConfig {
+  id                    String  @id @default(uuid()) @db.Uuid
+  merchantId            String  @unique @map("merchant_id") @db.Uuid
+  treasuryWalletAddress String  @map("treasury_wallet_address") @db.VarChar(42)
+  refundWalletAddress   String  @map("refund_wallet_address") @db.VarChar(42)
+  refundDerivationIndex Int     @map("refund_derivation_index")
+  apiKeyId              String  @unique @map("api_key_id") @db.VarChar(64)
+  apiSecret             String  @map("api_secret_hash") @db.VarChar(128)
+  webhookUrl            String  @map("webhook_url") @db.VarChar(255)
+  webhookSecret         String  @map("webhook_secret_hash") @db.VarChar(128)
+  sweepThreshold        Decimal @default(0) @map("sweep_threshold") @db.Decimal(36, 18)
+
+  merchant Merchant @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+
+  @@map("merchant_configs")
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  merchantId   String?  @map("merchant_id") @db.Uuid
+  email        String   @unique @db.VarChar(150)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  role         String   @db.VarChar(30) // GATEWAY_ADMIN, MERCHANT_OWNER, MERCHANT_STAFF, CUSTOMER
+  status       String   @default("ACTIVE") @db.VarChar(20) // ACTIVE, LOCKED
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  merchant         Merchant?       @relation(fields: [merchantId], references: [id])
+  orders           Order[]
+  requestedRefunds RefundRequest[] @relation("RefundRequestedBy")
+  approvedRefunds  RefundRequest[] @relation("RefundApprovedBy")
+  auditLogs        AuditLog[]
+
+  @@index([merchantId, role])
+  @@map("users")
+}
+
+model Order {
+  id                String   @id @default(uuid()) @db.Uuid
+  merchantId        String   @map("merchant_id") @db.Uuid
+  customerUserId    String   @map("customer_user_id") @db.Uuid
+  merchantOrderCode String   @map("merchant_order_code") @db.VarChar(64)
+  amountExpected    Decimal  @map("amount_expected") @db.Decimal(36, 18)
+  tokenSymbol       String   @default("tUSDP") @map("token_symbol") @db.VarChar(20)
+  status            String   @default("PENDING_PAYMENT") @db.VarChar(30)
+  activeInvoiceId   String?  @map("active_invoice_id") @db.Uuid
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  merchant       Merchant        @relation(fields: [merchantId], references: [id])
+  customer       User            @relation(fields: [customerUserId], references: [id])
+  invoices       Invoice[]
+  refundRequests RefundRequest[]
+
+  @@unique([merchantId, merchantOrderCode])
+  @@map("orders")
+}
+
+model Invoice {
+  id                      String    @id @default(uuid()) @db.Uuid
+  merchantId              String    @map("merchant_id") @db.Uuid
+  orderId                 String    @map("order_id") @db.Uuid
+  invoiceCode             String    @unique @map("invoice_code") @db.VarChar(40)
+  attemptNo               Int       @map("attempt_no")
+  depositAddress          String    @unique @map("deposit_address") @db.VarChar(42)
+  derivationIndex         Int       @unique @map("derivation_index")
+  amountExpected          Decimal   @map("amount_expected") @db.Decimal(36, 18)
+  amountReceivedTotal     Decimal   @default(0) @map("amount_received_total") @db.Decimal(36, 18)
+  amountConfirmedOntime   Decimal   @default(0) @map("amount_confirmed_ontime") @db.Decimal(36, 18)
+  amountOverpaidLiability Decimal   @default(0) @map("amount_overpaid_liability") @db.Decimal(36, 18)
+  status                  String    @default("PENDING_PAYMENT") @db.VarChar(30)
+  extensionCount          Int       @default(0) @map("extension_count")
+  sweepHoldFlag           Boolean   @default(false) @map("sweep_hold_flag")
+  lateAccepted            Boolean   @default(false) @map("late_accepted")
+  expiresAt               DateTime  @map("expires_at") @db.Timestamptz
+  extendedAt              DateTime? @map("extended_at") @db.Timestamptz
+  paidAt                  DateTime? @map("paid_at") @db.Timestamptz
+  createdAt               DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  merchant          Merchant          @relation(fields: [merchantId], references: [id])
+  order             Order             @relation(fields: [orderId], references: [id])
+  transfers         OnchainTransfer[]
+  sweepTask         SweepTask?
+  refundRequests    RefundRequest[]
+  webhookDeliveries WebhookDelivery[]
+
+  @@index([merchantId, status])
+  @@index([orderId])
+  @@map("invoices")
+}
+
+model HdWalletAddress {
+  id                String  @id @default(uuid()) @db.Uuid
+  merchantId        String? @map("merchant_id") @db.Uuid
+  walletRole        String  @map("wallet_role") @db.VarChar(25) // INVOICE, REFUND, GAS_STATION
+  derivationPath    String  @unique @map("derivation_path") @db.VarChar(64)
+  derivationIndex   Int     @map("derivation_index")
+  address           String  @unique @db.VarChar(42)
+  lastReservedNonce BigInt  @default(-1) @map("last_reserved_nonce")
+
+  merchant Merchant? @relation(fields: [merchantId], references: [id])
+
+  @@map("hd_wallet_addresses")
+}
+
+model OnchainTransfer {
+  id                 String   @id @default(uuid()) @db.Uuid
+  invoiceId          String   @map("invoice_id") @db.Uuid
+  chainId            String   @map("chain_id") @db.VarChar(32)
+  tokenContract      String   @map("token_contract") @db.VarChar(42)
+  txHash             String   @map("tx_hash") @db.VarChar(66)
+  logIndex           Int      @map("log_index")
+  fromAddress        String   @map("from_address") @db.VarChar(42)
+  toAddress          String   @map("to_address") @db.VarChar(42)
+  amount             Decimal  @db.Decimal(36, 18)
+  blockNumber        BigInt   @map("block_number")
+  blockHash          String   @map("block_hash") @db.VarChar(66)
+  blockTimestamp     DateTime @map("block_timestamp") @db.Timestamptz
+  confirmationsCount Int      @default(0) @map("confirmations_count")
+  isLateTransfer     Boolean  @default(false) @map("is_late_transfer")
+  status             String   @default("DETECTED") @db.VarChar(25) // DETECTED, CONFIRMING, CONFIRMED, REORG_DROPPED
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id])
+
+  @@unique([chainId, txHash, logIndex])
+  @@index([invoiceId, status])
+  @@map("onchain_transfers")
+}
+
+model SweepTask {
+  id                 String   @id @default(uuid()) @db.Uuid
+  merchantId         String   @map("merchant_id") @db.Uuid
+  invoiceId          String   @unique @map("invoice_id") @db.Uuid
+  sourceAddress      String   @map("source_address") @db.VarChar(42)
+  destinationAddress String   @map("destination_address") @db.VarChar(42)
+  amountToSweep      Decimal  @map("amount_to_sweep") @db.Decimal(36, 18)
+  reservedFlag       Boolean  @default(true) @map("reserved_flag")
+  gasTopupTxHash     String?  @map("gas_topup_tx_hash") @db.VarChar(66)
+  gasTopupEth        Decimal  @default(0) @map("gas_topup_eth") @db.Decimal(36, 18)
+  signedRawTx        String?   @map("signed_raw_tx") @db.Text
+  sweepTxHash        String?   @map("sweep_tx_hash") @db.VarChar(66)
+  nonce              BigInt?   @map("nonce")
+  sentAt             DateTime? @map("sent_at") @db.Timestamptz
+  sweepGasFeeEth     Decimal   @default(0) @map("sweep_gas_fee_eth") @db.Decimal(36, 18)
+  status             String   @default("PENDING") @db.VarChar(25) // PENDING, AWAITING_GAS, TX_SENT, COMPLETED, FAILED_MANUAL
+  retryCount         Int      @default(0) @map("retry_count")
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  merchant Merchant @relation(fields: [merchantId], references: [id])
+  invoice  Invoice  @relation(fields: [invoiceId], references: [id])
+
+  @@index([status])
+  @@map("sweep_tasks")
+}
+
+model RefundRequest {
+  id                String   @id @default(uuid()) @db.Uuid
+  merchantId        String   @map("merchant_id") @db.Uuid
+  orderId           String   @map("order_id") @db.Uuid
+  invoiceId         String   @map("invoice_id") @db.Uuid
+  refundCode        String   @unique @map("refund_code") @db.VarChar(40)
+  reasonType        String   @map("reason_type") @db.VarChar(30) // OVERPAYMENT, UNDERPAID_EXPIRED, LATE_REJECTED, ORDER_CANCELLED, DUPLICATE_ATTEMPT
+  sourceWalletType  String   @map("source_wallet_type") @db.VarChar(25) // INVOICE_WALLET, SHOP_REFUND_WALLET
+  amountRefund      Decimal  @map("amount_refund") @db.Decimal(36, 18)
+  recipientAddress  String?  @map("recipient_address") @db.VarChar(42)
+  addressLocked     Boolean  @default(false) @map("address_locked")
+  requestedByUserId String?  @map("requested_by_user_id") @db.Uuid
+  approvedByUserId  String?  @map("approved_by_user_id") @db.Uuid
+  signedRawTx       String?   @map("signed_raw_tx") @db.Text
+  refundTxHash      String?   @map("refund_tx_hash") @db.VarChar(66)
+  nonce             BigInt?   @map("nonce")
+  sentAt            DateTime? @map("sent_at") @db.Timestamptz
+  gasFeeEth         Decimal   @default(0) @map("gas_fee_eth") @db.Decimal(36, 18)
+  status            String   @default("AWAITING_ADDRESS") @db.VarChar(25)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  merchant    Merchant @relation(fields: [merchantId], references: [id])
+  order       Order    @relation(fields: [orderId], references: [id])
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id])
+  requestedBy User?    @relation("RefundRequestedBy", fields: [requestedByUserId], references: [id])
+  approvedBy  User?    @relation("RefundApprovedBy", fields: [approvedByUserId], references: [id])
+
+  @@index([merchantId, status])
+  @@map("refund_requests")
+}
+
+model WebhookDelivery {
+  id             String    @id @default(uuid()) @db.Uuid
+  merchantId     String    @map("merchant_id") @db.Uuid
+  invoiceId      String    @map("invoice_id") @db.Uuid
+  eventId        String    @unique @map("event_id") @db.VarChar(64)
+  eventType      String    @map("event_type") @db.VarChar(40)
+  payloadJson    Json      @map("payload_json")
+  attemptCount   Int       @default(0) @map("attempt_count")
+  lastHttpStatus Int?      @map("last_http_status")
+  nextRetryAt    DateTime? @map("next_retry_at") @db.Timestamptz
+  status         String    @default("PENDING") @db.VarChar(25) // PENDING, SENDING, RETRY_SCHEDULED, SUCCEEDED, EXHAUSTED
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  merchant Merchant @relation(fields: [merchantId], references: [id])
+  invoice  Invoice  @relation(fields: [invoiceId], references: [id])
+
+  @@index([status, nextRetryAt])
+  @@map("webhook_deliveries")
+}
+
+model BlockchainCheckpoint {
+  id                String   @id @default(uuid()) @db.Uuid
+  chainId           String   @unique @map("chain_id") @db.VarChar(32)
+  lastScannedBlock  BigInt   @map("last_scanned_block")
+  lastBlockHash     String   @map("last_block_hash") @db.VarChar(66)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("blockchain_checkpoints")
+}
+
+model AuditLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  merchantId   String?  @map("merchant_id") @db.Uuid
+  actorUserId  String?  @map("actor_user_id") @db.Uuid
+  actionCode   String   @map("action_code") @db.VarChar(64)
+  entityType   String   @map("entity_type") @db.VarChar(40)
+  entityId     String   @map("entity_id") @db.VarChar(64)
+  metadataJson Json     @map("metadata_json")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  merchant Merchant? @relation(fields: [merchantId], references: [id])
+  actor    User?     @relation(fields: [actorUserId], references: [id])
+
+  @@index([merchantId, createdAt])
+  @@map("audit_logs")
+}
+
+model IdempotencyRecord {
+  id           String   @id @default(uuid()) @db.Uuid
+  key          String   @unique @db.VarChar(128)
+  method       String   @db.VarChar(10)
+  path         String   @db.VarChar(255)
+  statusCode   Int      @map("status_code")
+  responseJson Json     @map("response_json")
+  expiresAt    DateTime @map("expires_at") @db.Timestamptz
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([expiresAt])
+  @@map("idempotency_records")
+}
+

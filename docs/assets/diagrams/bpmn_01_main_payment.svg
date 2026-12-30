@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="680" viewBox="0 0 1520 680">
+    <defs>
+      <marker id="b_arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111827"/>
+      </marker>
+    </defs>
+    <rect width="100%" height="100%" fill="#FFFFFF"/>
+    <rect x="16" y="16" width="1488" height="648" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>
+    <line x1="58" y1="16" x2="58" y2="664" stroke="#111827" stroke-width="1.5"/>
+    <line x1="154" y1="16" x2="154" y2="664" stroke="#111827" stroke-width="1.5"/>
+    <text transform="translate(42, 340.0) rotate(-90)" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#111827">Quy trình Nghiệp vụ Thanh toán &amp; Gom quỹ (SPG)</text>
+    <text x="106.0" y="94.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111827"><tspan x="106.0" dy="0">Khách hàng</tspan><tspan x="106.0" dy="15">(Người mua)</tspan></text><line x1="58" y1="186" x2="1504" y2="186" stroke="#111827" stroke-width="1.5"/><text x="106.0" y="284.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111827"><tspan x="106.0" dy="0">Hệ thống</tspan><tspan x="106.0" dy="15">SPG</tspan></text><line x1="58" y1="396" x2="1504" y2="396" stroke="#111827" stroke-width="1.5"/><text x="106.0" y="454.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111827"><tspan x="106.0" dy="0">Mạng Blockchain</tspan><tspan x="106.0" dy="15">&amp; Ví tiền số</tspan></text><line x1="58" y1="526" x2="1504" y2="526" stroke="#111827" stroke-width="1.5"/><text x="106.0" y="588.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111827"><tspan x="106.0" dy="0">Chủ shop &amp;</tspan><tspan x="106.0" dy="15">Nhân viên</tspan></text>
+    <circle cx="190" cy="95" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/><polyline points="204,95 235,95" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+    <rect x="235" y="67" width="150" height="56" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <text x="310.0" y="91.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#111827"><tspan x="310.0" dy="0">Đặt đơn hàng &amp; chọn</tspan><tspan x="310.0" dy="15">thanh toán Stablecoin</tspan></text>
+    <polyline points="310,123 310,232" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+    <rect x="235" y="232" width="155" height="58" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <text x="312.5" y="257.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#111827"><tspan x="312.5" dy="0">Cấp hóa đơn ví riêng</tspan><tspan x="312.5" dy="15">(hạn thanh toán 15p)</tspan></text>
+    <polyline points="390,261 430,261 430,95 455,95" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+    <rect x="455" y="67" width="150" height="56" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <text x="530.0" y="91.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#111827"><tspan x="530.0" dy="0">Mở thanh toán &amp; chuyển</tspan><tspan x="530.0" dy="15">Stablecoin (Web3 / QR)</tspan></text>
+    <polyline points="530,123 530,428" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+    <rect x="455" y="428" width="165" height="58" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <text x="537.5" y="453.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#111827"><tspan x="537.5" dy="0">Ghi nhận giao dịch vào</tspan><tspan x="537.5" dy="15">khối &amp; tăng xác nhận</tspan></text>
+    <polyline points="620,457 660,457 660,320" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+    <rect x="585" y="232" width="165" height="58" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <text x="667.5" y="257.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#111827"><tspan x="667.5" dy="0">Đối chiếu hợp đồng,</tspan><tspan x="667.5" dy="15">thời hạn &amp; số thực nhận</tspan></text>
+    <polyline points="750,261 785,261" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+    <polygon points="805,241 825,261 805,281 785,261" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+    <text x="805" y="266" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">X</text>
+    <polyline points="805,241 805,215 885,215" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+        <rect x="785.2" y="194" width="119.60000000000001" height="16" fill="#FFFFFF"/>
+        <text x="845" y="206" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#111827">Đúng hạn &amp; đủ tiền</text>
+        
+    <rect x="885" y="190" width="155" height="50" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <text x="962.5" y="211.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#111827"><tspan x="962.5" dy="0">Công nhận Đã thanh toán</tspan><tspan x="962.5" dy="15">&amp; báo kết quả cho Shop</tspan></text>
+    <polyline points="1040,215 1080,215" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+    <polygon points="1100,195 1120,215 1100,235 1080,215" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+    <text x="1100" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">+</text>
+    <polyline points="1100,235 1100,595 1165,595" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+    <rect x="1165" y="567" width="155" height="54" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <text x="1242.5" y="590.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#111827"><tspan x="1242.5" dy="0">Tiếp nhận, đóng gói</tspan><tspan x="1242.5" dy="15">&amp; giao hàng cho khách</tspan></text>
+    <polyline points="1320,594 1395,594 1395,235" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/><polyline points="1120,215 1165,215" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+    <rect x="1165" y="190" width="165" height="50" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <text x="1247.5" y="211.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#111827"><tspan x="1247.5" dy="0">Cấp phí mạng (nếu cần)</tspan><tspan x="1247.5" dy="15">&amp; gom quỹ về Ví tổng</tspan></text>
+    <polyline points="1330,215 1375,215" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+    <polygon points="1395,195 1415,215 1395,235 1375,215" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+    <text x="1395" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">+</text>
+    <polyline points="1415,215 1448,215" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/><circle cx="1462" cy="215" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="3.8"/><polyline points="825,261 885,285" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+        <rect x="826.2" y="277" width="57.6" height="16" fill="#FFFFFF"/>
+        <text x="855" y="289" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#111827">Trả thừa</text>
+        
+    <rect x="885" y="260" width="160" height="50" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <text x="965.0" y="281.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#111827"><tspan x="965.0" dy="0">Gom quỹ &amp; tạo Yêu cầu</tspan><tspan x="965.0" dy="15">hoàn trả phần dư</tspan></text>
+    <polyline points="965,260 965,123" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+    <rect x="885" y="67" width="160" height="56" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <text x="965.0" y="91.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#111827"><tspan x="965.0" dy="0">Xác minh chủ đơn &amp;</tspan><tspan x="965.0" dy="15">cung cấp ví nhận hoàn</tspan></text>
+    <polyline points="1045,95 1065,95 1065,545 965,545 965,567" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+    <rect x="885" y="567" width="160" height="54" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <text x="965.0" y="590.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#111827"><tspan x="965.0" dy="0">Chủ shop duyệt hoàn</tspan><tspan x="965.0" dy="15">tiền phần dư</tspan></text>
+    <polyline points="1045,594 1080,594 1080,325 1165,325" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+    <rect x="1165" y="298" width="175" height="52" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <text x="1252.5" y="320.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#111827"><tspan x="1252.5" dy="0">Chi hoàn phần dư từ</tspan><tspan x="1252.5" dy="15">Ví hoàn riêng của Shop</tspan></text>
+    <polyline points="1340,324 1448,324" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/><circle cx="1462" cy="324" r="14" fill="#FFFFFF" stroke="#111827" stroke-width="3.8"/><polyline points="805,281 805,340" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+        <rect x="718.8" y="311" width="82.4" height="16" fill="#FFFFFF"/>
+        <text x="760" y="323" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#111827">Thiếu / Muộn</text>
+        
+    <rect x="720" y="340" width="170" height="48" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <text x="805.0" y="360.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#111827"><tspan x="805.0" dy="0">Giữ tiền tại Ví hóa đơn</tspan><tspan x="805.0" dy="15">(Cần đối soát)</tspan></text>
+    <polyline points="805,388 805,574" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+    <polygon points="805,574 825,594 805,614 785,594" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>
+    <text x="805" y="599" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">X</text>
+    <polyline points="785,594 660,594" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+        <rect x="683.8" y="573" width="82.4" height="16" fill="#FFFFFF"/>
+        <text x="725" y="585" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#111827">Gia hạn +15p</text>
+        
+    <rect x="500" y="568" width="160" height="52" rx="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>
+    <text x="580.0" y="590.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#111827"><tspan x="580.0" dy="0">Duyệt gia hạn 15 phút</tspan><tspan x="580.0" dy="15">(tối đa 1 lần)</tspan></text>
+    <polyline points="580,568 580,540 410,540 410,95 455,95" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/><polyline points="805,614 805,646 1165,646 1165,621" fill="none" stroke="#111827" stroke-width="1.4" marker-end="url(#b_arr)"/>
+        <rect x="906.6" y="627" width="156.8" height="16" fill="#FFFFFF"/>
+        <text x="985" y="639" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#111827">Chấp nhận / Từ chối hoàn</text>
+        
+    </svg>

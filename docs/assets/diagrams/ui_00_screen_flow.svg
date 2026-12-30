@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="620" viewBox="0 0 1180 620">
+    <defs>
+      <marker id="sf_arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+      </marker>
+    </defs>
+    <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+    <!-- Customer Flow (Top Row) -->
+    
+        <rect x="50" y="50" width="230" height="72" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+        <text x="165.0" y="82.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">UI-00: Storefront &amp; Cart</text>
+        <text x="165.0" y="101.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(/ Shop A :3001 / Shop B :3002)</text>
+        
+    
+        <rect x="420" y="50" width="250" height="72" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+        <text x="545.0" y="82.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">UI-01: Embedded Checkout</text>
+        <text x="545.0" y="101.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(Inline QR + MetaMask + SSE x/40)</text>
+        
+    
+        <rect x="820" y="50" width="260" height="72" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+        <text x="950.0" y="82.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">UI-02: Refund Wallet &amp; Cancel</text>
+        <text x="950.0" y="101.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(Inline Cancel + Refund Address)</text>
+        
+
+    <!-- Customer Orders (Middle-Left) -->
+    
+        <rect x="420" y="220" width="250" height="72" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+        <text x="545.0" y="252.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">UI-03: My Orders</text>
+        <text x="545.0" y="271.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(Order History, Retry, Tracking)</text>
+        
+
+    <!-- Gateway Portal & Merchant/Admin (Bottom Area) -->
+    
+        <rect x="50" y="380" width="230" height="72" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+        <text x="165.0" y="412.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">Gateway Portal</text>
+        <text x="165.0" y="431.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(:3000 / Role Selector)</text>
+        
+    
+        <rect x="420" y="340" width="250" height="72" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+        <text x="545.0" y="372.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">UI-04: Merchant Overview</text>
+        <text x="545.0" y="391.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(/merchant • 7 KPIs + Invoices)</text>
+        
+    
+        <rect x="820" y="280" width="260" height="72" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+        <text x="950.0" y="312.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">UI-05: Reconcile, Sweep &amp; Webhook</text>
+        <text x="950.0" y="331.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(Extend, Force Sweep, Sandbox)</text>
+        
+    
+        <rect x="820" y="405" width="260" height="72" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+        <text x="950.0" y="437.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">UI-06: Refunds, Staff &amp; Ledger</text>
+        <text x="950.0" y="456.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(Approve Refund, CSV, Audit)</text>
+        
+    
+        <rect x="420" y="500" width="250" height="72" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+        <text x="545.0" y="532.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A">UI-07: Gateway Admin Console</text>
+        <text x="545.0" y="551.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#475569">(/admin • Gas, Watcher, Tasks)</text>
+        
+
+    <!-- Flow Connections -->
+    
+        <polyline points="280,86 420,86" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#sf_arr)"/>
+        <rect x="312.0" y="65" width="76.0" height="16" fill="#FFFFFF"/>
+        <text x="350" y="77" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Place Order</text>
+        
+    
+        <polyline points="670,86 820,86" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#sf_arr)"/>
+        <rect x="695.0" y="65" width="100.0" height="16" fill="#FFFFFF"/>
+        <text x="745" y="77" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Cancel / Refund</text>
+        
+    
+        <polyline points="545,122 545,220" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#sf_arr)"/>
+        <rect x="477.0" y="161" width="136.0" height="16" fill="#FFFFFF"/>
+        <text x="545" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">PAID / Back to Orders</text>
+        
+    
+        <polyline points="420,256 165,256 165,122" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#sf_arr)"/>
+        <rect x="234.0" y="235" width="112.0" height="16" fill="#FFFFFF"/>
+        <text x="290" y="247" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Continue Shopping</text>
+        
+    
+        <polyline points="420,235 360,235 360,105 420,105" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#sf_arr)"/>
+        <rect x="308.0" y="161" width="94.0" height="16" fill="#FFFFFF"/>
+        <text x="355" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Resume / Retry</text>
+        
+
+    
+        <polyline points="280,405 350,405 350,376 420,376" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#sf_arr)"/>
+        <rect x="288.0" y="346" width="124.0" height="16" fill="#FFFFFF"/>
+        <text x="350" y="358" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Owner / Staff Login</text>
+        
+    
+        <polyline points="280,430 350,430 350,536 420,536" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#sf_arr)"/>
+        <rect x="312.0" y="506" width="76.0" height="16" fill="#FFFFFF"/>
+        <text x="350" y="518" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Admin Login</text>
+        
+    
+        <polyline points="670,360 745,360 745,316 820,316" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#sf_arr)"/>
+        <rect x="689.0" y="295" width="112.0" height="16" fill="#FFFFFF"/>
+        <text x="745" y="307" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Reconcile / Sweep</text>
+        
+    
+        <polyline points="670,390 745,390 745,441 820,441" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#sf_arr)"/>
+        <rect x="689.0" y="447" width="112.0" height="16" fill="#FFFFFF"/>
+        <text x="745" y="459" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Approve / Reports</text>
+        
+    </svg>
